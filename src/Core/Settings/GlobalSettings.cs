@@ -152,6 +152,7 @@ public class GlobalSettings : IGlobalSettings
         private string _internalVault;
         private string _internalScim;
         private string _internalBilling;
+        private string _fillAssistRules;
 
         public BaseServiceUriSettings(GlobalSettings globalSettings)
         {
@@ -235,6 +236,12 @@ public class GlobalSettings : IGlobalSettings
         {
             get => _globalSettings.BuildInternalUri(_internalBilling, "billing");
             set => _internalBilling = value;
+        }
+
+        public string FillAssistRules
+        {
+            get => _globalSettings.BuildExternalUri(_fillAssistRules, "fill-assist-rules");
+            set => _fillAssistRules = value;
         }
     }
 
